@@ -1,9 +1,6 @@
 import { createFileRoute, Link, notFound } from "@tanstack/react-router";
 import { PageHero } from "@/components/page-hero";
 import { SERVICES, SITE } from "@/lib/site";
-import { Building2, DraftingCompass, Calculator, ClipboardList, Hammer, Wrench, Sofa, Coins, ShieldCheck, ArrowRight, CheckCircle2, Phone } from "lucide-react";
-
-const iconMap = { Building2, DraftingCompass, Calculator, ClipboardList, Hammer, Wrench, Sofa, Coins, ShieldCheck } as const;
 
 function getService(slug: string) {
   return SERVICES.find((s) => s.slug === slug);
@@ -17,10 +14,15 @@ export const Route = createFileRoute("/services/$slug")({
   },
   head: ({ loaderData }) => {
     if (!loaderData) {
-      return { meta: [{ title: "Service not found — PrimeVision" }, { name: "robots", content: "noindex" }] };
+      return {
+        meta: [
+          { title: "Service not found — PrimeVision" },
+          { name: "robots", content: "noindex" },
+        ],
+      };
     }
     const { service } = loaderData;
-    const title = `${service.title} — PrimeVision Construction`;
+    const title = `${service.title} — PrimeVision`;
     return {
       meta: [
         { title },
@@ -38,11 +40,18 @@ export const Route = createFileRoute("/services/$slug")({
 function ServiceNotFound() {
   return (
     <>
-      <PageHero eyebrow="Service" title="Service not found" subtitle="The service you're looking for doesn't exist." />
-      <section className="py-20">
+      <PageHero
+        eyebrow="Service"
+        title="Service not found"
+        subtitle="The service you're looking for doesn't exist."
+      />
+      <section className="pb-24">
         <div className="container-x">
-          <Link to="/services" className="text-navy font-semibold inline-flex items-center gap-2 hover:text-gold">
-            <ArrowRight className="h-4 w-4 rotate-180" /> Back to all services
+          <Link
+            to="/services"
+            className="inline-flex min-h-[2.75rem] items-center text-sm text-ink underline decoration-copper decoration-1 underline-offset-[6px] hover:text-copper transition-colors"
+          >
+            Back to all services
           </Link>
         </div>
       </section>
@@ -52,74 +61,119 @@ function ServiceNotFound() {
 
 function ServiceDetail() {
   const { service } = Route.useLoaderData();
-  const Icon = iconMap[service.icon as keyof typeof iconMap];
-  const others = SERVICES.filter((s) => s.slug !== service.slug).slice(0, 3);
+  const others = SERVICES.filter((s) => s.slug !== service.slug);
 
   return (
     <>
-      <PageHero eyebrow="Our services" title={service.title} subtitle={service.tagline} />
+      <PageHero eyebrow="Services" title={service.title} subtitle={service.tagline} />
 
-      <section className="py-16 lg:py-24">
-        <div className="container-x grid lg:grid-cols-3 gap-12">
-          <div className="lg:col-span-2">
-            <div className="h-14 w-14 grid place-items-center bg-navy text-gold mb-8">
-              <Icon className="h-7 w-7" />
-            </div>
-            <p className="text-lg text-foreground/80 leading-relaxed">{service.intro}</p>
+      <section className="pb-10">
+        <div className="container-x">
+          <div className="relative aspect-[16/9] sm:aspect-[21/9] w-full overflow-hidden bg-secondary">
+            <img
+              src={service.photo}
+              alt={service.title}
+              width={1600}
+              height={700}
+              className="img-fade absolute inset-0 h-full w-full object-cover"
+              fetchPriority="high"
+            />
+          </div>
+        </div>
+      </section>
 
-            <h2 className="font-display text-2xl lg:text-3xl text-navy mt-14 mb-6">What we deliver</h2>
-            <ul className="space-y-3.5">
+      <section className="py-14 lg:py-20">
+        <div className="container-x grid gap-12 lg:grid-cols-12 lg:gap-14">
+          <div className="lg:col-span-7">
+            <p className="max-w-xl text-lg lg:text-xl leading-relaxed text-ink/90">
+              {service.intro}
+            </p>
+
+            <h2 className="mt-14 font-display text-2xl lg:text-3xl text-ink">What we deliver</h2>
+            <ul className="mt-6 border-t border-border">
               {service.highlights.map((h: string) => (
-                <li key={h} className="flex gap-3 text-sm lg:text-base">
-                  <CheckCircle2 className="h-5 w-5 text-gold flex-none mt-0.5" />
+                <li key={h} className="flex gap-4 border-b border-border py-4 text-sm lg:text-base">
+                  <span className="text-copper" aria-hidden="true">
+                    —
+                  </span>
                   <span>{h}</span>
                 </li>
               ))}
             </ul>
 
-            <h2 className="font-display text-2xl lg:text-3xl text-navy mt-14 mb-6">How we work</h2>
-            <ol className="space-y-4">
+            <h2 className="mt-14 font-display text-2xl lg:text-3xl text-ink">How we work</h2>
+            <ol className="mt-6">
               {service.process.map((step: string, i: number) => (
-                <li key={step} className="flex gap-5 items-start">
-                  <span className="font-display text-2xl text-gold w-10 flex-none">{String(i + 1).padStart(2, "0")}</span>
-                  <span className="pt-1 text-sm lg:text-base">{step}</span>
+                <li
+                  key={step}
+                  className="flex items-baseline gap-6 border-b border-border py-4 last:border-b-0"
+                >
+                  <span className="font-display text-sm text-copper">
+                    {String(i + 1).padStart(2, "0")}
+                  </span>
+                  <span className="text-sm lg:text-base">{step}</span>
                 </li>
               ))}
             </ol>
           </div>
 
-          <aside className="lg:col-span-1">
-            <div className="bg-navy text-white p-8 sticky top-24">
-              <h3 className="font-display text-2xl mb-3">Ready to start?</h3>
-              <p className="text-sm text-white/75 mb-6">Get a free consultation and quotation for your {service.title.toLowerCase()} project.</p>
-              <Link to="/quote" className="inline-flex items-center gap-2 bg-gold text-navy px-5 py-3 text-sm font-semibold w-full justify-center hover:bg-gold-soft transition-colors">
-                Request a quote <ArrowRight className="h-4 w-4" />
+          <aside className="lg:col-span-4 lg:col-start-9">
+            <div className="lg:sticky lg:top-28">
+              <h3 className="font-display text-xl text-ink">Start a project</h3>
+              <p className="mt-3 text-sm leading-relaxed text-muted-foreground">
+                Tell us about your site and what you plan to build. We reply within one working day.
+              </p>
+              <Link
+                to="/quote"
+                className="mt-6 inline-flex min-h-[3rem] items-center bg-primary px-6 text-sm font-medium text-primary-foreground transition-colors hover:bg-navy-deep"
+              >
+                Request a quote
               </Link>
-              <a href={`tel:${SITE.phone.replace(/\s+/g, "")}`} className="mt-3 inline-flex items-center gap-2 border border-white/30 px-5 py-3 text-sm font-semibold text-white w-full justify-center hover:bg-white/10">
-                <Phone className="h-4 w-4" /> {SITE.phone}
-              </a>
+              <div className="mt-8 space-y-3 border-t border-border pt-6 text-sm">
+                <p>
+                  <a
+                    href={`tel:${SITE.phone.replace(/\s+/g, "")}`}
+                    className="text-ink underline decoration-copper decoration-1 underline-offset-[6px] hover:text-copper transition-colors"
+                  >
+                    Call {SITE.phone}
+                  </a>
+                </p>
+                <p>
+                  <a
+                    href={`${SITE.whatsappLink}?text=${encodeURIComponent("Hello PrimeVision, I'd like to discuss a project.")}`}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="text-ink underline decoration-copper decoration-1 underline-offset-[6px] hover:text-copper transition-colors"
+                  >
+                    WhatsApp {SITE.whatsapp}
+                  </a>
+                </p>
+                <p className="text-muted-foreground">{SITE.address}</p>
+              </div>
             </div>
           </aside>
         </div>
       </section>
 
-      <section className="py-16 lg:py-20 bg-secondary">
+      <section className="border-t border-border py-14 lg:py-20">
         <div className="container-x">
-          <h2 className="font-display text-2xl lg:text-3xl text-navy mb-8">Other services</h2>
-          <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-            {others.map((s) => {
-              const OIcon = iconMap[s.icon as keyof typeof iconMap];
-              return (
-                <Link key={s.slug} to="/services/$slug" params={{ slug: s.slug }} className="group bg-card border border-border p-7 hover:border-gold hover:shadow-xl transition-all hover:-translate-y-1 block">
-                  <OIcon className="h-8 w-8 text-gold mb-4" />
-                  <h3 className="font-display text-lg text-navy mb-2">{s.title}</h3>
-                  <p className="text-sm text-muted-foreground">{s.blurb}</p>
-                  <div className="mt-4 text-xs text-gold inline-flex items-center gap-2 font-semibold tracking-wider uppercase">
-                    Learn more <ArrowRight className="h-3.5 w-3.5" />
-                  </div>
-                </Link>
-              );
-            })}
+          <h2 className="text-[13px] text-copper">Other services</h2>
+          <div className="mt-6 grid gap-x-10 gap-y-4 sm:grid-cols-2 lg:grid-cols-4">
+            {others.map((s) => (
+              <Link
+                key={s.slug}
+                to="/services/$slug"
+                params={{ slug: s.slug }}
+                className="group flex items-baseline gap-4 border-b border-border py-3"
+              >
+                <span className="text-xs text-muted-foreground">
+                  {String(SERVICES.indexOf(s) + 1).padStart(2, "0")}
+                </span>
+                <span className="text-sm text-ink group-hover:text-copper transition-colors">
+                  {s.title}
+                </span>
+              </Link>
+            ))}
           </div>
         </div>
       </section>
