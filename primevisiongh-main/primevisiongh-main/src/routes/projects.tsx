@@ -3,6 +3,7 @@ import { useState } from "react";
 import { PageHero } from "@/components/page-hero";
 import { FEATURED_PROJECTS, PROJECT_CATEGORIES } from "@/lib/site";
 import { cn } from "@/lib/utils";
+import { QuietImage } from "@/components/quiet-image";
 
 export const Route = createFileRoute("/projects")({
   head: () => ({
@@ -81,7 +82,7 @@ function ProjectsPage() {
                     <div className="grid grid-cols-2 gap-3">
                       {gallery.map((src, j) => (
                         <div key={src} className="aspect-[4/5] overflow-hidden bg-stone-deep">
-                          <img
+                          <QuietImage
                             src={src}
                             alt={`${p.name}${j === 0 ? " — day" : " — dusk"}`}
                             loading="lazy"
@@ -99,7 +100,7 @@ function ProjectsPage() {
                         wide ? "aspect-[3/2]" : "aspect-[4/5]",
                       )}
                     >
-                      <img
+                      <QuietImage
                         src={p.image}
                         alt={p.name}
                         loading="lazy"

@@ -13,6 +13,7 @@ import img346 from "@/assets/portfolio/IMG_0346.jpeg.asset.json";
 import img373 from "@/assets/portfolio/IMG_0373.jpeg.asset.json";
 import pokuasiDay from "@/assets/portfolio/pokuasi-day.png.asset.json";
 import blueprint from "@/assets/about-blueprint.jpg";
+import { QuietImage } from "@/components/quiet-image";
 
 const HOME_SERVICES = [
   { slug: "building-construction", image: img216.url, key: "svc1" },
@@ -59,7 +60,7 @@ function Index() {
     <>
       {/* HERO — full-bleed photograph of Manhean Heights, Ablekuma */}
       <section className="relative min-h-[92svh] flex items-end overflow-hidden bg-navy-deep">
-        <img
+        <QuietImage
           src={img233.url}
           alt="Manhean Heights apartments, Ablekuma, Accra"
           className="absolute inset-0 h-full w-full object-cover animate-img-fade"
@@ -123,7 +124,7 @@ function Index() {
             </div>
             <div className="lg:col-span-5">
               <div className="aspect-[4/5] overflow-hidden bg-stone-deep">
-                <img
+                <QuietImage
                   src={img234.url}
                   alt="Airport City boutique office, Accra"
                   loading="lazy"
@@ -180,7 +181,7 @@ function Index() {
                 </div>
                 <div className="lg:col-span-6 order-1 lg:order-2">
                   <div className="aspect-[16/10] overflow-hidden bg-stone-deep">
-                    <img
+                    <QuietImage
                       src={s.image}
                       alt={t(`home.services.${s.slug}.title`)}
                       loading="lazy"
@@ -218,7 +219,7 @@ function Index() {
             {work.map(({ project, image, span, aspect }) => (
               <article key={project.id} className={`group ${span}`}>
                 <div className={`${aspect} overflow-hidden bg-stone-deep`}>
-                  <img
+                  <QuietImage
                     src={image}
                     alt={project.name}
                     loading="lazy"

@@ -13,6 +13,7 @@ import img371 from "@/assets/portfolio/IMG_0371.jpeg.asset.json";
 import img373 from "@/assets/portfolio/IMG_0373.jpeg.asset.json";
 import pokuasiDay from "@/assets/portfolio/pokuasi-day.png.asset.json";
 import blueprint from "@/assets/about-blueprint.jpg";
+import { QuietImage } from "@/components/quiet-image";
 
 /** A real photograph for each service — site work, completed builds and drawings. */
 const SERVICE_IMAGES: Record<string, string> = {
@@ -81,7 +82,7 @@ function ServicesPage() {
               </div>
               <div className="lg:col-span-7">
                 <div className="aspect-[16/10] overflow-hidden bg-stone-deep">
-                  <img
+                  <QuietImage
                     src={SERVICE_IMAGES[s.slug]}
                     alt={s.title}
                     loading={i < 2 ? "eager" : "lazy"}
