@@ -1,113 +1,79 @@
 import { Link } from "@tanstack/react-router";
+import { Facebook, Instagram, Linkedin, Twitter, MapPin, Phone, Mail, Clock } from "lucide-react";
 import { useTranslation } from "react-i18next";
 import { SITE, NAV_LINKS, SERVICES } from "@/lib/site";
+import logo from "@/assets/primevision-logo-2.jpeg.asset.json";
 
 const NAV_KEYS: Record<string, string> = {
-  "/": "nav.home",
-  "/about": "nav.about",
-  "/services": "nav.services",
-  "/projects": "nav.projects",
-  "/marketplace": "nav.marketplace",
-  "/track": "nav.tracking",
-  "/cost-calculator": "nav.calculator",
-  "/materials": "nav.materials",
-  "/blog": "nav.blog",
-  "/careers": "nav.careers",
-  "/contact": "nav.contact",
-  "/portal": "nav.portal",
+  "/": "nav.home", "/about": "nav.about", "/services": "nav.services",
+  "/projects": "nav.projects", "/marketplace": "nav.marketplace",
+  "/track": "nav.tracking", "/cost-calculator": "nav.calculator",
+  "/materials": "nav.materials", "/blog": "nav.blog",
+  "/careers": "nav.careers", "/contact": "nav.contact", "/portal": "nav.portal",
 };
 
 export function SiteFooter() {
   const { t } = useTranslation();
   return (
-    <footer className="mt-24 bg-navy-deep text-background/75">
-      <div className="container-x grid gap-12 lg:grid-cols-12 py-16 lg:py-20">
-        <div className="lg:col-span-4">
-          <Link to="/" className="inline-block">
-            <span className="font-display text-2xl font-medium text-background">PrimeVision</span>
-            <span className="block mt-1 text-[10px] tracking-[0.14em] text-background/50">
-              ARCHIDESIGN &amp; CONSTRUCTION
-            </span>
-          </Link>
-          <p className="mt-6 max-w-xs text-sm leading-relaxed text-background/60">
-            An architecture and construction studio in Ablekuma, Accra. Design, permits, building
-            and cost control under one roof.
-          </p>
-          <p className="mt-6 text-sm leading-relaxed text-background/60">{SITE.hours}</p>
+    <footer className="bg-navy-deep text-white/80 pt-16 pb-8 mt-24">
+      <div className="container-x grid gap-12 lg:grid-cols-4">
+        <div className="space-y-4">
+          <div className="flex items-center gap-3">
+            <img src={logo.url} alt="PrimeVision" className="h-12 w-12 rounded-sm object-cover" />
+            <div className="self-stretch w-px bg-white/25" aria-hidden />
+            <div className="flex flex-col items-start text-left leading-none">
+              <span className="text-white font-sans font-extrabold uppercase text-xl tracking-[0.22em]">PrimeVision</span>
+              <span className="mt-1 text-white/85 font-sans font-semibold uppercase text-[11px] tracking-[0.2em]">ArchiDesign and Construction</span>
+              <span className="my-1.5 h-px w-full bg-white/20" aria-hidden />
+              <span className="text-gold uppercase text-[9px] tracking-[0.3em]">Innovating Designs, Building Futures</span>
+            </div>
+          </div>
+          <p className="text-sm text-white/70 max-w-xs">{t("footer.tagline")}</p>
+          <div className="flex gap-3 pt-2">
+            {[Facebook, Instagram, Linkedin, Twitter].map((Icon, i) => (
+              <a key={i} href="#" aria-label="social" className="h-9 w-9 grid place-items-center rounded-sm border border-white/20 hover:border-gold hover:text-gold transition-colors">
+                <Icon className="h-4 w-4" />
+              </a>
+            ))}
+          </div>
         </div>
 
-        <nav className="lg:col-span-3" aria-label="Footer">
-          <h4 className="text-[11px] tracking-[0.14em] text-background/45 mb-5">Explore</h4>
-          <ul className="grid grid-cols-2 gap-x-6 gap-y-2.5 text-sm">
+        <div>
+          <h4 className="text-white font-semibold mb-4 text-sm tracking-widest uppercase">{t("footer.explore")}</h4>
+          <ul className="space-y-2.5 text-sm">
             {NAV_LINKS.map((l) => (
               <li key={l.to}>
-                <Link
-                  to={l.to}
-                  className="py-1 inline-block hover:text-background transition-colors"
-                >
-                  {t(NAV_KEYS[l.to] ?? l.label)}
-                </Link>
+                <Link to={l.to} className="hover:text-gold transition-colors">{t(NAV_KEYS[l.to] ?? l.label)}</Link>
               </li>
             ))}
           </ul>
-        </nav>
+        </div>
 
-        <div className="lg:col-span-3">
-          <h4 className="text-[11px] tracking-[0.14em] text-background/45 mb-5">Services</h4>
+        <div>
+          <h4 className="text-white font-semibold mb-4 text-sm tracking-widest uppercase">{t("footer.services")}</h4>
           <ul className="space-y-2.5 text-sm">
             {SERVICES.slice(0, 6).map((s) => (
               <li key={s.slug}>
-                <Link
-                  to="/services/$slug"
-                  params={{ slug: s.slug }}
-                  className="py-1 inline-block hover:text-background transition-colors"
-                >
-                  {s.title}
-                </Link>
+                <Link to="/services" className="hover:text-gold transition-colors">{s.title}</Link>
               </li>
             ))}
           </ul>
         </div>
 
-        <div className="lg:col-span-2">
-          <h4 className="text-[11px] tracking-[0.14em] text-background/45 mb-5">Contact</h4>
+        <div>
+          <h4 className="text-white font-semibold mb-4 text-sm tracking-widest uppercase">{t("footer.contact")}</h4>
           <ul className="space-y-3 text-sm">
-            <li>
-              <a
-                href={`tel:${SITE.phone.replace(/\s+/g, "")}`}
-                className="py-1 inline-block hover:text-background transition-colors"
-              >
-                {SITE.phone}
-              </a>
-            </li>
-            <li>
-              <a
-                href={`${SITE.whatsappLink}?text=${encodeURIComponent("Hello PrimeVision, I'd like to discuss a project.")}`}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="py-1 inline-block hover:text-background transition-colors"
-              >
-                WhatsApp {SITE.whatsapp}
-              </a>
-            </li>
-            <li>
-              <a
-                href={`mailto:${SITE.email}`}
-                className="py-1 inline-block hover:text-background transition-colors"
-              >
-                {SITE.email}
-              </a>
-            </li>
-            <li className="pt-1 leading-relaxed text-background/60">{SITE.address}</li>
+            <li className="flex gap-3"><MapPin className="h-4 w-4 text-gold flex-none mt-0.5" />{SITE.address}</li>
+            <li className="flex gap-3"><Phone className="h-4 w-4 text-gold flex-none mt-0.5" />{SITE.phone}</li>
+            <li className="flex gap-3"><Mail className="h-4 w-4 text-gold flex-none mt-0.5" />{SITE.email}</li>
+            <li className="flex gap-3"><Clock className="h-4 w-4 text-gold flex-none mt-0.5" />{SITE.hours}</li>
           </ul>
         </div>
       </div>
 
-      <div className="border-t border-background/10">
-        <div className="container-x flex flex-col sm:flex-row items-start sm:items-center justify-between gap-2 py-6 text-xs text-background/45">
-          <p>© {new Date().getFullYear()} PrimeVision ArchiDesign &amp; Construction Limited</p>
-          <p>Ablekuma · Accra · Ghana</p>
-        </div>
+      <div className="container-x mt-12 pt-6 border-t border-white/10 flex flex-col md:flex-row items-center justify-between gap-3 text-xs text-white/50">
+        <p>© {new Date().getFullYear()} PrimeVision ArchiDesign & Construction Limited. {t("footer.rights")}</p>
+        <p>{t("footer.built")}</p>
       </div>
     </footer>
   );
