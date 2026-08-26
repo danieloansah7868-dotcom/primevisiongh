@@ -4,6 +4,7 @@ import { PageHero } from "@/components/page-hero";
 import { supabase } from "@/integrations/supabase/client";
 import type { Tables } from "@/integrations/supabase/types";
 import { Loader2, MapPin, Lock, ShoppingBag } from "lucide-react";
+import { SafeImage } from "@/components/safe-image";
 
 export const Route = createFileRoute("/marketplace")({
   head: () => ({
@@ -65,7 +66,7 @@ function MarketplacePage() {
                 <Link key={p.id} to="/marketplace/$projectId" params={{ projectId: p.id }} className="group bg-card border border-border overflow-hidden hover:shadow-xl transition-shadow flex flex-col">
                   <div className="aspect-[4/3] overflow-hidden bg-secondary relative">
                     {p.cover_image_url ? (
-                      <img src={p.cover_image_url} alt={p.name} loading="lazy" className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-105" />
+                      <SafeImage src={p.cover_image_url} alt={p.name} loading="lazy" className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-105" />
                     ) : (
                       <div className="h-full w-full bg-navy/5 flex items-center justify-center text-navy/30 text-xs">No image</div>
                     )}

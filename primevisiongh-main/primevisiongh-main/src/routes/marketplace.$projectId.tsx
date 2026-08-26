@@ -11,6 +11,7 @@ import { RadioGroup, RadioGroupItem } from "@/components/ui/radio-group";
 import { toast } from "sonner";
 import { Loader2, MapPin, ShieldCheck, ArrowLeft, Copy, CheckCircle2 } from "lucide-react";
 import { PAYMENT_DETAILS, SITE } from "@/lib/site";
+import { SafeImage } from "@/components/safe-image";
 
 export const Route = createFileRoute("/marketplace/$projectId")({
   head: ({ params }) => ({
@@ -128,7 +129,7 @@ function MarketplaceDetailPage() {
             <div className="bg-white border border-border overflow-hidden">
               <div className="aspect-[16/10] bg-secondary">
                 {project.cover_image_url ? (
-                  <img src={project.cover_image_url} alt={project.name} className="h-full w-full object-cover" />
+                  <SafeImage src={project.cover_image_url} alt={project.name} className="h-full w-full object-cover" />
                 ) : (
                   <div className="h-full w-full flex items-center justify-center text-navy/30">No preview image</div>
                 )}

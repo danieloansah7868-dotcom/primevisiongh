@@ -5,6 +5,7 @@ import { useTranslation } from "react-i18next";
 import { NAV_LINKS, SITE } from "@/lib/site";
 import { cn } from "@/lib/utils";
 import { LanguageSwitcher } from "@/components/language-switcher";
+import { SafeImage } from "@/components/safe-image";
 import {
   DropdownMenu,
   DropdownMenuContent,
@@ -30,15 +31,9 @@ const NAV_KEYS: Record<string, string> = {
   "/portal": "nav.portal",
 };
 
-// Top-level nav links shown directly in the header
-const TOP_LINKS = NAV_LINKS.filter((l) =>
-  ["/", "/about", "/services", "/projects", "/contact"].includes(l.to)
-);
-
-// Everything else goes under "More"
-const MORE_LINKS = NAV_LINKS.filter(
-  (l) => !["/", "/about", "/services", "/projects", "/contact"].includes(l.to)
-);
+// Keep the paths static at module scope. Filtering NAV_LINKS here creates a circular
+// SSR module dependency in the production bundle, where NAV_LINKS may not be initialized yet.
+const TOP_LINK_PATHS = new Set(["/", "/about", "/services", "/projects", "/contact"]);
 
 export function SiteHeader() {
   const [open, setOpen] = useState(false);
@@ -59,6 +54,8 @@ export function SiteHeader() {
       "text-sm font-medium transition-colors hover:text-gold",
       scrolled ? "text-foreground" : "text-white/90"
     );
+  const topLinks = NAV_LINKS.filter((link) => TOP_LINK_PATHS.has(link.to));
+  const moreLinks = NAV_LINKS.filter((link) => !TOP_LINK_PATHS.has(link.to));
 
   return (
     <header
@@ -72,7 +69,7 @@ export function SiteHeader() {
       <div className="container-x flex h-16 lg:h-20 items-center justify-between gap-4">
         {/* Logo */}
         <Link to="/" className="flex items-center gap-3 group">
-          <img
+          <SafeImage
             src={LOGO_SRC}
             alt="PrimeVision ArchiDesign & Construction"
             className="h-11 w-11 rounded-sm object-cover"
@@ -116,7 +113,7 @@ export function SiteHeader() {
 
         {/* Desktop nav */}
         <nav className="hidden lg:flex items-center gap-5 xl:gap-7">
-          {TOP_LINKS.map((l) => (
+          {topLinks.map((l) => (
             <Link
               key={l.to}
               to={l.to}
@@ -142,7 +139,7 @@ export function SiteHeader() {
               </button>
             </DropdownMenuTrigger>
             <DropdownMenuContent align="end" className="min-w-[200px]">
-              {MORE_LINKS.map((l) => (
+              {moreLinks.map((l) => (
                 <DropdownMenuItem key={l.to} asChild>
                   <Link
                     to={l.to}

@@ -3,6 +3,7 @@ import { PageHero } from "@/components/page-hero";
 import { STATS } from "@/lib/site";
 import blueprint from "@/assets/about-blueprint.jpg";
 import { CheckCircle2 } from "lucide-react";
+import { SafeImage } from "@/components/safe-image";
 
 export const Route = createFileRoute("/about")({
   head: () => ({
@@ -25,7 +26,7 @@ function AboutPage() {
       <section className="py-20 lg:py-28">
         <div className="container-x grid lg:grid-cols-2 gap-16 items-start">
           <div>
-            <img src={blueprint} alt="Architectural blueprint and model" loading="lazy" width={1600} height={1200} className="w-full h-auto" />
+            <SafeImage src={blueprint} alt="Architectural blueprint and model" loading="lazy" width={1600} height={1200} className="w-full h-auto" />
           </div>
           <div>
             <h2 className="font-display text-3xl lg:text-4xl text-navy font-semibold">Designing buildings that earn their place.</h2>

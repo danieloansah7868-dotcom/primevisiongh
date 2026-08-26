@@ -8,6 +8,7 @@ import { Badge } from "@/components/ui/badge";
 import { Progress } from "@/components/ui/progress";
 import { toast } from "sonner";
 import { Building2, CalendarDays, MapPin, LogOut, ArrowRight, Loader2 } from "lucide-react";
+import { SafeImage } from "@/components/safe-image";
 
 export const Route = createFileRoute("/_authenticated/portal")({
   head: () => ({ meta: [{ title: "Client Portal · PrimeVision" }] }),
@@ -89,7 +90,7 @@ function PortalPage() {
               <Card key={p.id} className="overflow-hidden border-navy/10 hover:shadow-lg transition">
                 {p.cover_image_url && (
                   <div className="aspect-[16/9] overflow-hidden bg-navy/5">
-                    <img src={p.cover_image_url} alt={p.name} className="w-full h-full object-cover" />
+                    <SafeImage src={p.cover_image_url} alt={p.name} className="w-full h-full object-cover" />
                   </div>
                 )}
                 <CardHeader className="pb-2">
