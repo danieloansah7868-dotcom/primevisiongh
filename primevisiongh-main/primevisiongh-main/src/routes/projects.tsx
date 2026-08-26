@@ -4,6 +4,7 @@ import { PageHero } from "@/components/page-hero";
 import { FEATURED_PROJECTS, PROJECT_CATEGORIES } from "@/lib/site";
 import { MapPin, Calendar, Coins } from "lucide-react";
 import { cn } from "@/lib/utils";
+import { SafeImage } from "@/components/safe-image";
 
 export const Route = createFileRoute("/projects")({
   head: () => ({
@@ -45,7 +46,7 @@ function ProjectsPage() {
             {list.map((p) => (
               <article key={p.id} className="group bg-card border border-border overflow-hidden hover:shadow-xl transition-shadow">
                 <div className="aspect-[4/3] overflow-hidden bg-secondary relative">
-                  <img src={p.image} alt={p.name} loading="lazy" width={1280} height={960} className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-105" />
+                  <SafeImage src={p.image} alt={p.name} loading="lazy" width={1280} height={960} className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-105" />
                   <div className="absolute top-3 left-3 bg-gold text-navy text-[10px] uppercase tracking-widest font-bold px-2.5 py-1">{p.category}</div>
                   <div className="absolute bottom-0 left-0 right-0 h-1 bg-navy/20">
                     <div className="h-full bg-gold" style={{ width: `${p.progress}%` }} />
@@ -54,7 +55,7 @@ function ProjectsPage() {
                 {"gallery" in p && Array.isArray((p as { gallery?: string[] }).gallery) && (
                   <div className="grid grid-cols-2 gap-px bg-border">
                     {(p as { gallery: string[] }).gallery.map((src, i) => (
-                      <img
+                      <SafeImage
                         key={src}
                         src={src}
                         alt={`${p.name} view ${i + 1}`}

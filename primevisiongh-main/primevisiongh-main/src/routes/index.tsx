@@ -4,6 +4,7 @@ import { useTranslation } from "react-i18next";
 import { ArrowRight, CheckCircle2, Star, Quote, Building2, DraftingCompass, Calculator, ClipboardList, Hammer, Wrench, Sofa, Coins, ShieldCheck } from "lucide-react";
 import heroImg from "@/assets/hero-construction.jpg";
 import { SITE, STATS, SERVICES, FEATURED_PROJECTS, TESTIMONIALS, PARTNERS } from "@/lib/site";
+import { SafeImage } from "@/components/safe-image";
 
 const iconMap = { Building2, DraftingCompass, Calculator, ClipboardList, Hammer, Wrench, Sofa, Coins, ShieldCheck } as const;
 
@@ -27,7 +28,7 @@ function Index() {
     <>
       {/* HERO */}
       <section className="relative min-h-[100svh] flex items-end overflow-hidden">
-        <img
+        <SafeImage
           src={heroImg}
           alt="Modern building under construction in Accra"
           className="absolute inset-0 h-full w-full object-cover"
@@ -87,7 +88,7 @@ function Index() {
           </div>
           <div className="relative">
             <div className="aspect-[4/5] overflow-hidden rounded-sm bg-secondary">
-              <img
+              <SafeImage
                 src={FEATURED_PROJECTS[1].image}
                 alt="Recent commercial project"
                 className="h-full w-full object-cover"
@@ -161,7 +162,7 @@ function Index() {
             {FEATURED_PROJECTS.slice(0, 3).map((p) => (
               <article key={p.id} className="group cursor-pointer">
                 <div className="aspect-[4/5] overflow-hidden bg-secondary">
-                  <img src={p.image} alt={p.name} loading="lazy" width={1280} height={960} className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-105" />
+                  <SafeImage src={p.image} alt={p.name} loading="lazy" width={1280} height={960} className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-105" />
                 </div>
                 <div className="mt-5">
                   <div className="text-xs uppercase tracking-widest text-gold">{p.category}</div>

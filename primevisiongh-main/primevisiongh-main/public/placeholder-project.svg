@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 900" role="img" aria-labelledby="title desc">
+  <title id="title">Project image unavailable</title>
+  <desc id="desc">A simple construction-themed placeholder image.</desc>
+  <rect width="1200" height="900" fill="#0A2A66"/>
+  <path d="M0 690 250 470l150 120 180-180 210 160 150-110 260 230v210H0Z" fill="#12377d"/>
+  <path d="M0 735 300 520l145 110 170-145 205 170 150-112 230 192" fill="none" stroke="#D4AF37" stroke-width="12" opacity=".8"/>
+  <path d="M170 690h860M300 690V390h600v300M420 690V500h120v190M660 690V500h120v190M900 690V500h120v190" fill="none" stroke="#fff" stroke-width="10" opacity=".75"/>
+  <text x="600" y="790" text-anchor="middle" fill="#fff" font-family="Arial, sans-serif" font-size="34" letter-spacing="6">PRIMEVISION</text>
+  <text x="600" y="838" text-anchor="middle" fill="#D4AF37" font-family="Arial, sans-serif" font-size="20" letter-spacing="3">IMAGE UNAVAILABLE</text>
+</svg>
