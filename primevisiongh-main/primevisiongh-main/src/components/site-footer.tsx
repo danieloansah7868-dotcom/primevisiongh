@@ -2,7 +2,7 @@ import { Link } from "@tanstack/react-router";
 import { Facebook, Instagram, Linkedin, Twitter, MapPin, Phone, Mail, Clock } from "lucide-react";
 import { useTranslation } from "react-i18next";
 import { SITE, NAV_LINKS, SERVICES } from "@/lib/site";
-import logo from "@/assets/primevision-logo-2.jpeg.asset.json";
+const LOGO_SRC = "/logo.jpg";
 
 const NAV_KEYS: Record<string, string> = {
   "/": "nav.home", "/about": "nav.about", "/services": "nav.services",
@@ -19,7 +19,7 @@ export function SiteFooter() {
       <div className="container-x grid gap-12 lg:grid-cols-4">
         <div className="space-y-4">
           <div className="flex items-center gap-3">
-            <img src={logo.url} alt="PrimeVision" className="h-12 w-12 rounded-sm object-cover" />
+            <img src={LOGO_SRC} alt="PrimeVision" className="h-12 w-12 rounded-sm object-cover" />
             <div className="self-stretch w-px bg-white/25" aria-hidden />
             <div className="flex flex-col items-start text-left leading-none">
               <span className="text-white font-sans font-extrabold uppercase text-xl tracking-[0.22em]">PrimeVision</span>

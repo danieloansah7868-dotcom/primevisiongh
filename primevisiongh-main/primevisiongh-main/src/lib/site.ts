@@ -275,32 +275,20 @@ export const CAREERS = [
 
 export const PROJECT_CATEGORIES = ["All", "Residential", "Commercial", "Industrial", "Renovation", "Architecture"] as const;
 
-import img233 from "@/assets/portfolio/IMG_0233.jpeg.asset.json";
-import img234 from "@/assets/portfolio/IMG_0234.jpeg.asset.json";
-import img228 from "@/assets/portfolio/IMG_0228.jpeg.asset.json";
-import img216 from "@/assets/portfolio/IMG_0216.jpeg.asset.json";
-import img341 from "@/assets/portfolio/IMG_0341.jpeg.asset.json";
-import img342 from "@/assets/portfolio/IMG_0342.jpeg.asset.json";
-import img346 from "@/assets/portfolio/IMG_0346.jpeg.asset.json";
-import img347 from "@/assets/portfolio/IMG_0347.jpeg.asset.json";
-import img371 from "@/assets/portfolio/IMG_0371.jpeg.asset.json";
-import img373 from "@/assets/portfolio/IMG_0373.jpeg.asset.json";
-import pokuasiDay from "@/assets/portfolio/pokuasi-day.png.asset.json";
-import pokuasiNight from "@/assets/portfolio/pokuasi-night.png.asset.json";
-import peduasiAerial from "@/assets/portfolio/peduasi-aerial.png.asset.json";
-import peduasiFront from "@/assets/portfolio/peduasi-front.jpeg.asset.json";
+// All project images are now served from /public/projects/ to avoid broken /__l5e/ CDN links.
+const _ = "";
 
 export const FEATURED_PROJECTS = [
-  { id: "1", name: "Manhean Heights Apartments", category: "Residential", location: "Ablekuma, Accra", budget: "GH₵ 4.2M", completion: "Q1 2026", progress: 62, image: img233.url },
-  { id: "2", name: "Ridge Corporate Office", category: "Commercial", location: "Ridge, Accra", budget: "GH₵ 11.8M", completion: "Q3 2026", progress: 84, image: img216.url },
-  { id: "3", name: "Airport City Boutique Office", category: "Commercial", location: "Airport City, Accra", budget: "GH₵ 2.6M", completion: "Q2 2026", progress: 90, image: img234.url },
-  { id: "4", name: "Cantonments Modern Duplex", category: "Residential", location: "Cantonments, Accra", budget: "GH₵ 3.1M", completion: "Q4 2025", progress: 100, image: img228.url },
-  { id: "5", name: "East Legon Twin Villas", category: "Residential", location: "East Legon, Accra", budget: "GH₵ 5.4M", completion: "Q3 2025", progress: 100, image: img341.url },
-  { id: "6", name: "Adenta Contemporary Villa", category: "Architecture", location: "Adenta, Accra", budget: "GH₵ 2.8M", completion: "Q1 2026", progress: 75, image: img342.url },
-  { id: "7", name: "Oyarifa Modern Residence", category: "Architecture", location: "Oyarifa, Accra", budget: "GH₵ 3.6M", completion: "Q4 2025", progress: 100, image: img346.url },
-  { id: "8", name: "Kasoa Family Bungalow", category: "Residential", location: "Kasoa, Central Region", budget: "GH₵ 1.6M", completion: "Q2 2025", progress: 100, image: img347.url },
-  { id: "9", name: "Tema Executive Residence", category: "Residential", location: "Tema, Ghana", budget: "GH₵ 6.2M", completion: "Q1 2026", progress: 85, image: img371.url },
-  { id: "10", name: "Legon Hills Brick Duplex", category: "Renovation", location: "Legon Hills, Accra", budget: "GH₵ 2.4M", completion: "Q4 2025", progress: 100, image: img373.url },
+  { id: "1", name: "Manhean Heights Apartments", category: "Residential", location: "Ablekuma, Accra", budget: "GH₵ 4.2M", completion: "Q1 2026", progress: 62, image: "/projects/project-2.jpg" },
+  { id: "2", name: "Ridge Corporate Office", category: "Commercial", location: "Ridge, Accra", budget: "GH₵ 11.8M", completion: "Q3 2026", progress: 84, image: "/projects/project-1.jpg" },
+  { id: "3", name: "Airport City Boutique Office", category: "Commercial", location: "Airport City, Accra", budget: "GH₵ 2.6M", completion: "Q2 2026", progress: 90, image: "/projects/project-3.jpg" },
+  { id: "4", name: "Cantonments Modern Duplex", category: "Residential", location: "Cantonments, Accra", budget: "GH₵ 3.1M", completion: "Q4 2025", progress: 100, image: "/projects/project-4.jpg" },
+  { id: "5", name: "East Legon Twin Villas", category: "Residential", location: "East Legon, Accra", budget: "GH₵ 5.4M", completion: "Q3 2025", progress: 100, image: "/projects/project-5.jpg" },
+  { id: "6", name: "Adenta Contemporary Villa", category: "Architecture", location: "Adenta, Accra", budget: "GH₵ 2.8M", completion: "Q1 2026", progress: 75, image: "/projects/project-6.jpg" },
+  { id: "7", name: "Oyarifa Modern Residence", category: "Architecture", location: "Oyarifa, Accra", budget: "GH₵ 3.6M", completion: "Q4 2025", progress: 100, image: "/projects/project-7.jpg" },
+  { id: "8", name: "Kasoa Family Bungalow", category: "Residential", location: "Kasoa, Central Region", budget: "GH₵ 1.6M", completion: "Q2 2025", progress: 100, image: "/projects/project-8.jpg" },
+  { id: "9", name: "Tema Executive Residence", category: "Residential", location: "Tema, Ghana", budget: "GH₵ 6.2M", completion: "Q1 2026", progress: 85, image: "/projects/project-9.jpg" },
+  { id: "10", name: "Legon Hills Brick Duplex", category: "Renovation", location: "Legon Hills, Accra", budget: "GH₵ 2.4M", completion: "Q4 2025", progress: 100, image: "/projects/project-10.jpg" },
   {
     id: "11",
     name: "Pokuasi Residential Design",
@@ -309,8 +297,8 @@ export const FEATURED_PROJECTS = [
     budget: "GH₵ 5,000",
     completion: "Design complete",
     progress: 100,
-    image: pokuasiDay.url,
-    gallery: [pokuasiDay.url, pokuasiNight.url],
+    image: "/projects/pokuasi-day.png",
+    gallery: ["/projects/pokuasi-day.png", "/projects/pokuasi-night.png"],
   },
   {
     id: "12",
@@ -320,7 +308,7 @@ export const FEATURED_PROJECTS = [
     budget: "GH₵ 6,500 (design)",
     completion: "Design complete",
     progress: 100,
-    image: peduasiAerial.url,
-    gallery: [peduasiAerial.url, peduasiFront.url],
+    image: "/projects/peduasi-aerial.png",
+    gallery: ["/projects/peduasi-aerial.png", "/projects/peduasi-front.jpeg"],
   },
 ];
