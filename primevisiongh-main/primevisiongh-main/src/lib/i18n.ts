@@ -18,6 +18,7 @@ const en = {
     marketplace: "Design Marketplace", tracking: "Project Tracking",
     calculator: "Cost Calculator", materials: "Material Prices",
     blog: "Blog", careers: "Careers", contact: "Contact", portal: "Client Portal",
+    more: "More",
   },
   common: {
     getQuote: "Get a Quote", viewAll: "View all", learnMore: "Learn more",
@@ -114,6 +115,7 @@ const fr: typeof en = {
     marketplace: "Marché de designs", tracking: "Suivi de projet",
     calculator: "Calculateur de coûts", materials: "Prix des matériaux",
     blog: "Blog", careers: "Carrières", contact: "Contact", portal: "Portail client",
+    more: "Plus",
   },
   common: {
     getQuote: "Demander un devis", viewAll: "Voir tout", learnMore: "En savoir plus",
@@ -210,6 +212,7 @@ const tw: typeof en = {
     marketplace: "Adesiesie Gua", tracking: "Adwuma Hwɛ",
     calculator: "Ka Bo Ho", materials: "Nneɛma Bo",
     blog: "Nkyerɛmu", careers: "Adwuma Hokwan", contact: "Frɛ Yɛn", portal: "Adefoɔ Bea",
+    more: "Bii",
   },
   common: {
     getQuote: "Bisa Bo", viewAll: "Hwɛ Nyinaa", learnMore: "Sua Pii",

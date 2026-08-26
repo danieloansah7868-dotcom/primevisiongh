@@ -1,11 +1,19 @@
 import { Link, useLocation } from "@tanstack/react-router";
 import { useState, useEffect } from "react";
-import { Menu, X, Phone } from "lucide-react";
+import { Menu, X, Phone, ChevronDown } from "lucide-react";
 import { useTranslation } from "react-i18next";
 import { NAV_LINKS, SITE } from "@/lib/site";
 import { cn } from "@/lib/utils";
 import { LanguageSwitcher } from "@/components/language-switcher";
-import logo from "@/assets/primevision-logo-2.jpeg.asset.json";
+import {
+  DropdownMenu,
+  DropdownMenuContent,
+  DropdownMenuItem,
+  DropdownMenuSeparator,
+  DropdownMenuTrigger,
+} from "@/components/ui/dropdown-menu";
+
+const LOGO_SRC = "/logo.jpg";
 
 const NAV_KEYS: Record<string, string> = {
   "/": "nav.home",
@@ -22,6 +30,16 @@ const NAV_KEYS: Record<string, string> = {
   "/portal": "nav.portal",
 };
 
+// Top-level nav links shown directly in the header
+const TOP_LINKS = NAV_LINKS.filter((l) =>
+  ["/", "/about", "/services", "/projects", "/contact"].includes(l.to)
+);
+
+// Everything else goes under "More"
+const MORE_LINKS = NAV_LINKS.filter(
+  (l) => !["/", "/about", "/services", "/projects", "/contact"].includes(l.to)
+);
+
 export function SiteHeader() {
   const [open, setOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
@@ -36,6 +54,12 @@ export function SiteHeader() {
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
 
+  const navLinkClass = (scrolled: boolean) =>
+    cn(
+      "text-sm font-medium transition-colors hover:text-gold",
+      scrolled ? "text-foreground" : "text-white/90"
+    );
+
   return (
     <header
       className={cn(
@@ -46,9 +70,10 @@ export function SiteHeader() {
       )}
     >
       <div className="container-x flex h-16 lg:h-20 items-center justify-between gap-4">
+        {/* Logo */}
         <Link to="/" className="flex items-center gap-3 group">
           <img
-            src={logo.url}
+            src={LOGO_SRC}
             alt="PrimeVision ArchiDesign & Construction"
             className="h-11 w-11 rounded-sm object-cover"
           />
@@ -89,23 +114,50 @@ export function SiteHeader() {
           </span>
         </Link>
 
-        <nav className="hidden lg:flex items-center gap-7">
-          {NAV_LINKS.map((l) => (
+        {/* Desktop nav */}
+        <nav className="hidden lg:flex items-center gap-5 xl:gap-7">
+          {TOP_LINKS.map((l) => (
             <Link
               key={l.to}
               to={l.to}
-              className={cn(
-                "text-sm font-medium transition-colors hover:text-gold",
-                scrolled ? "text-foreground" : "text-white/90",
-              )}
+              className={navLinkClass(scrolled)}
               activeProps={{ className: "text-gold" }}
               activeOptions={{ exact: l.to === "/" }}
             >
               {t(NAV_KEYS[l.to] ?? l.label)}
             </Link>
           ))}
+
+          {/* More dropdown */}
+          <DropdownMenu>
+            <DropdownMenuTrigger asChild>
+              <button
+                className={cn(
+                  "flex items-center gap-1 text-sm font-medium transition-colors hover:text-gold focus:outline-none",
+                  scrolled ? "text-foreground" : "text-white/90",
+                )}
+              >
+                {t("nav.more", "More")}{" "}
+                <ChevronDown className="h-3.5 w-3.5 opacity-70" />
+              </button>
+            </DropdownMenuTrigger>
+            <DropdownMenuContent align="end" className="min-w-[200px]">
+              {MORE_LINKS.map((l) => (
+                <DropdownMenuItem key={l.to} asChild>
+                  <Link
+                    to={l.to}
+                    className="cursor-pointer"
+                    activeProps={{ className: "text-gold" }}
+                  >
+                    {t(NAV_KEYS[l.to] ?? l.label)}
+                  </Link>
+                </DropdownMenuItem>
+              ))}
+            </DropdownMenuContent>
+          </DropdownMenu>
         </nav>
 
+        {/* CTA area */}
         <div className="hidden lg:flex items-center gap-3">
           <LanguageSwitcher variant={scrolled ? "solid" : "ghost"} />
           <a
@@ -126,6 +178,7 @@ export function SiteHeader() {
           </Link>
         </div>
 
+        {/* Mobile menu button */}
         <button
           aria-label="Toggle menu"
           onClick={() => setOpen((v) => !v)}
@@ -138,6 +191,7 @@ export function SiteHeader() {
         </button>
       </div>
 
+      {/* Mobile menu */}
       {open && (
         <div className="lg:hidden bg-background border-t border-border">
           <nav className="container-x py-4 flex flex-col gap-1">
