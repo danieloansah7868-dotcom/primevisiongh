@@ -12,4 +12,10 @@ export default defineConfig({
     // nitro/vite builds from this
     server: { entry: "server" },
   },
+  vite: {
+    server: {
+      // Allow the sandbox/preview host so the dev server is reachable in remote previews.
+      allowedHosts: true,
+    },
+  },
 });

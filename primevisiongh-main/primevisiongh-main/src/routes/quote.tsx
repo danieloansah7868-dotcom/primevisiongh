@@ -1,18 +1,25 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { useState } from "react";
-import { PageHero } from "@/components/page-hero";
 import { supabase } from "@/integrations/supabase/client";
 import { toast } from "sonner";
 import { Toaster } from "@/components/ui/sonner";
-import { Loader2, CheckCircle2 } from "lucide-react";
+import { Loader2 } from "lucide-react";
+import { SITE } from "@/lib/site";
 
 export const Route = createFileRoute("/quote")({
   head: () => ({
     meta: [
-      { title: "Request a Quote — PrimeVision Construction" },
-      { name: "description", content: "Tell us about your project. We respond within one working day with next steps." },
-      { property: "og:title", content: "Request a Quote" },
-      { property: "og:description", content: "Get a free, no-obligation construction quote from PrimeVision." },
+      { title: "Request a quote — PrimeVision" },
+      {
+        name: "description",
+        content:
+          "Tell us about your site in Accra or anywhere in Ghana. We reply within one working day.",
+      },
+      { property: "og:title", content: "Request a quote — PrimeVision" },
+      {
+        property: "og:description",
+        content: "Tell us about your site. We reply within one working day.",
+      },
     ],
     links: [{ rel: "canonical", href: "/quote" }],
   }),
@@ -37,7 +44,13 @@ function QuotePage() {
       description: String(fd.get("description") || "").trim(),
       preferred_start_date: (String(fd.get("preferred_start_date") || "") || null) as string | null,
     };
-    if (!payload.full_name || !payload.phone || !payload.email || !payload.project_type || !payload.description) {
+    if (
+      !payload.full_name ||
+      !payload.phone ||
+      !payload.email ||
+      !payload.project_type ||
+      !payload.description
+    ) {
       toast.error("Please fill in all required fields.");
       return;
     }
@@ -56,79 +69,217 @@ function QuotePage() {
   return (
     <>
       <Toaster />
-      <PageHero eyebrow="Request a quote" title="Tell us about your build." subtitle="Share a few details and we'll come back within one working day." />
-      <section className="py-20 lg:py-28">
-        <div className="container-x grid lg:grid-cols-[1fr_360px] gap-12">
-          {done ? (
-            <div className="bg-card border border-border p-12 text-center">
-              <CheckCircle2 className="h-16 w-16 text-gold mx-auto mb-4" />
-              <h2 className="font-display text-3xl text-navy">Thank you.</h2>
-              <p className="mt-3 text-muted-foreground">Your quote request has been received. A project manager will reach out shortly.</p>
-              <button onClick={() => setDone(false)} className="mt-8 inline-flex items-center rounded-sm border border-navy px-5 py-2.5 text-sm font-semibold text-navy hover:bg-navy hover:text-white transition-colors">Submit another</button>
-            </div>
-          ) : (
-            <form onSubmit={onSubmit} className="bg-card border border-border p-8 lg:p-10 space-y-5">
-              <div className="grid md:grid-cols-2 gap-5">
-                <Field name="full_name" label="Full name *" required />
-                <Field name="company" label="Company (optional)" />
-                <Field name="phone" label="Phone number *" type="tel" required />
-                <Field name="email" label="Email *" type="email" required />
-                <Select name="project_type" label="Project type *" required options={["Residential","Commercial","Industrial","Renovation","Architectural Design","Other"]} />
-                <Select name="budget" label="Estimated budget" options={["Under GH₵ 500K","GH₵ 500K – 2M","GH₵ 2M – 5M","GH₵ 5M – 10M","Above GH₵ 10M"]} />
-                <Field name="location" label="Project location" />
-                <Field name="preferred_start_date" label="Preferred start date" type="date" />
-              </div>
-              <div>
-                <label className="text-sm font-medium text-navy mb-2 block">Project description *</label>
-                <textarea name="description" required rows={5} className="w-full rounded-sm border border-input bg-background px-4 py-3 text-sm focus:outline-none focus:ring-2 focus:ring-gold/40 focus:border-gold" placeholder="Tell us about the site, size, intent, and anything else relevant." />
-              </div>
-              <button disabled={submitting} type="submit" className="inline-flex items-center justify-center gap-2 rounded-sm bg-navy px-6 py-3.5 text-sm font-semibold text-white hover:bg-navy-deep transition-colors disabled:opacity-60">
-                {submitting && <Loader2 className="h-4 w-4 animate-spin" />}
-                {submitting ? "Sending…" : "Submit Request"}
-              </button>
-            </form>
-          )}
+      <section className="pt-36 lg:pt-44 pb-24 lg:pb-32">
+        <div className="container-x">
+          <div className="max-w-2xl mx-auto lg:mx-0">
+            <p className="eyebrow mb-6">Request a quote</p>
+            <h1 className="font-display text-4xl lg:text-6xl font-medium leading-[1.08] text-balance">
+              Tell us about your site.
+            </h1>
+            <p className="mt-7 text-lg text-muted-foreground leading-relaxed max-w-xl">
+              Write a few lines about the plot, what you want on it, and when you would like to
+              start. We reply within one working day.
+            </p>
+          </div>
 
-          <aside className="bg-navy text-white p-8 h-fit">
-            <h3 className="font-display text-2xl mb-4">What happens next?</h3>
-            <ol className="space-y-4 text-sm text-white/80">
-              {[
-                ["Review","We'll review your details within one working day."],
-                ["Call","A project manager will call to clarify scope and site."],
-                ["Proposal","We'll send a fixed-scope proposal with a clear price."],
-                ["Kick-off","On your approval, we mobilise to site."],
-              ].map(([t,d], i) => (
-                <li key={t} className="flex gap-4">
-                  <span className="text-gold font-display text-xl flex-none">0{i+1}</span>
-                  <div>
-                    <div className="text-white font-semibold">{t}</div>
-                    <div className="text-white/70 text-xs mt-0.5">{d}</div>
-                  </div>
-                </li>
-              ))}
-            </ol>
-          </aside>
+          <div className="mt-14 lg:mt-20 lg:ml-[calc(100%-75%)] max-w-2xl">
+            {done ? (
+              <div className="py-16 border-t border-border">
+                <h2 className="font-display text-4xl font-medium">Thank you.</h2>
+                <p className="mt-4 text-muted-foreground leading-relaxed max-w-md">
+                  Your request has been received. A project manager will call you within one working
+                  day to talk about the site.
+                </p>
+                <button
+                  onClick={() => setDone(false)}
+                  className="mt-8 inline-flex items-center gap-2 text-sm font-medium underline underline-offset-8 decoration-border hover:decoration-gold"
+                >
+                  Send another request
+                </button>
+              </div>
+            ) : (
+              <form onSubmit={onSubmit} className="border-t border-border pt-10">
+                <div className="grid md:grid-cols-2 gap-x-12 gap-y-9">
+                  <Field name="full_name" label="Your name *" required />
+                  <Field name="phone" label="Phone *" type="tel" required />
+                  <Field name="email" label="Email *" type="email" required />
+                  <Field name="company" label="Company" />
+                  <Select
+                    name="project_type"
+                    label="Project type *"
+                    required
+                    options={[
+                      "Residential",
+                      "Commercial",
+                      "Industrial",
+                      "Renovation",
+                      "Architectural Design",
+                      "Other",
+                    ]}
+                  />
+                  <Select
+                    name="budget"
+                    label="Estimated budget"
+                    options={[
+                      "Under GH₵ 500K",
+                      "GH₵ 500K – 2M",
+                      "GH₵ 2M – 5M",
+                      "GH₵ 5M – 10M",
+                      "Above GH₵ 10M",
+                      "Not sure yet",
+                    ]}
+                  />
+                  <Field
+                    name="location"
+                    label="Where is the site?"
+                    placeholder="e.g. Oyarifa, Accra"
+                  />
+                  <Field name="preferred_start_date" label="Preferred start" type="date" />
+                </div>
+                <div className="mt-9">
+                  <label className="eyebrow block mb-3" htmlFor="description">
+                    The project *
+                  </label>
+                  <textarea
+                    id="description"
+                    name="description"
+                    required
+                    rows={6}
+                    className="w-full rounded-none border-0 border-b border-input bg-transparent px-0 py-3 text-base focus:outline-none focus:border-gold focus:ring-0 resize-none"
+                    placeholder="Plot size, what you want to build, and anything we should know — access, documents, deadlines."
+                  />
+                </div>
+                <div className="mt-12 flex flex-col sm:flex-row sm:items-center gap-6">
+                  <button
+                    disabled={submitting}
+                    type="submit"
+                    className="inline-flex items-center justify-center gap-2 bg-navy px-8 py-4 text-sm font-medium text-primary-foreground transition-colors hover:bg-navy-deep disabled:opacity-60"
+                  >
+                    {submitting && <Loader2 className="h-4 w-4 animate-spin" />}
+                    {submitting ? "Sending…" : "Send the request"}
+                  </button>
+                  <p className="text-sm text-muted-foreground">
+                    Or call{" "}
+                    <a
+                      href={`tel:${SITE.phone.replace(/\s+/g, "")}`}
+                      className="underline underline-offset-4 decoration-border hover:decoration-gold"
+                    >
+                      {SITE.phone}
+                    </a>
+                    .
+                  </p>
+                </div>
+              </form>
+            )}
+
+            {!done && (
+              <div className="mt-20 pt-10 border-t border-border">
+                <p className="eyebrow mb-8">What happens next</p>
+                <ol className="grid sm:grid-cols-2 gap-x-12 gap-y-8">
+                  {[
+                    [
+                      "Review",
+                      "We read your brief and check what documents you have — title, topography, permits.",
+                    ],
+                    [
+                      "Call",
+                      "A project manager calls to clarify the scope and, if needed, visits the site.",
+                    ],
+                    [
+                      "Proposal",
+                      "You receive a written proposal with scope, programme and a clear price.",
+                    ],
+                    [
+                      "Start",
+                      "On your approval, we mobilise. You get a named contact and weekly site reports.",
+                    ],
+                  ].map(([t, d], i) => (
+                    <li key={t} className="flex gap-5">
+                      <span className="font-display text-lg text-muted-foreground flex-none pt-0.5">
+                        0{i + 1}
+                      </span>
+                      <div>
+                        <div className="font-medium">{t}</div>
+                        <div className="mt-1.5 text-sm text-muted-foreground leading-relaxed">
+                          {d}
+                        </div>
+                      </div>
+                    </li>
+                  ))}
+                </ol>
+              </div>
+            )}
+          </div>
         </div>
       </section>
     </>
   );
 }
 
-function Field({ name, label, type = "text", required }: { name: string; label: string; type?: string; required?: boolean }) {
+const inputClass =
+  "w-full rounded-none border-0 border-b border-input bg-transparent px-0 py-2.5 text-base focus:outline-none focus:border-gold focus:ring-0 placeholder:text-muted-foreground/60";
+
+function Field({
+  name,
+  label,
+  type = "text",
+  required,
+  placeholder,
+}: {
+  name: string;
+  label: string;
+  type?: string;
+  required?: boolean;
+  placeholder?: string;
+}) {
   return (
     <div>
-      <label className="text-sm font-medium text-navy mb-2 block">{label}</label>
-      <input name={name} type={type} required={required} className="w-full rounded-sm border border-input bg-background px-4 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-gold/40 focus:border-gold" />
+      <label className="eyebrow block mb-2" htmlFor={name}>
+        {label}
+      </label>
+      <input
+        id={name}
+        name={name}
+        type={type}
+        required={required}
+        placeholder={placeholder}
+        className={inputClass}
+      />
     </div>
   );
 }
-function Select({ name, label, options, required }: { name: string; label: string; options: string[]; required?: boolean }) {
+
+function Select({
+  name,
+  label,
+  options,
+  required,
+}: {
+  name: string;
+  label: string;
+  options: string[];
+  required?: boolean;
+}) {
   return (
     <div>
-      <label className="text-sm font-medium text-navy mb-2 block">{label}</label>
-      <select name={name} required={required} defaultValue="" className="w-full rounded-sm border border-input bg-background px-4 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-gold/40 focus:border-gold">
-        <option value="" disabled>Select…</option>
-        {options.map((o) => <option key={o} value={o}>{o}</option>)}
+      <label className="eyebrow block mb-2" htmlFor={name}>
+        {label}
+      </label>
+      <select
+        id={name}
+        name={name}
+        required={required}
+        defaultValue=""
+        className={`${inputClass} cursor-pointer`}
+      >
+        <option value="" disabled>
+          Select…
+        </option>
+        {options.map((o) => (
+          <option key={o} value={o}>
+            {o}
+          </option>
+        ))}
       </select>
     </div>
   );

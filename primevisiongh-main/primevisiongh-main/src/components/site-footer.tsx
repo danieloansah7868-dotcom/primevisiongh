@@ -1,79 +1,137 @@
 import { Link } from "@tanstack/react-router";
-import { Facebook, Instagram, Linkedin, Twitter, MapPin, Phone, Mail, Clock } from "lucide-react";
 import { useTranslation } from "react-i18next";
-import { SITE, NAV_LINKS, SERVICES } from "@/lib/site";
+import { SITE, SERVICES } from "@/lib/site";
 import logo from "@/assets/primevision-logo-2.jpeg.asset.json";
 
 const NAV_KEYS: Record<string, string> = {
-  "/": "nav.home", "/about": "nav.about", "/services": "nav.services",
-  "/projects": "nav.projects", "/marketplace": "nav.marketplace",
-  "/track": "nav.tracking", "/cost-calculator": "nav.calculator",
-  "/materials": "nav.materials", "/blog": "nav.blog",
-  "/careers": "nav.careers", "/contact": "nav.contact", "/portal": "nav.portal",
+  "/": "nav.home",
+  "/about": "nav.about",
+  "/services": "nav.services",
+  "/projects": "nav.projects",
+  "/marketplace": "nav.marketplace",
+  "/track": "nav.tracking",
+  "/cost-calculator": "nav.calculator",
+  "/materials": "nav.materials",
+  "/blog": "nav.blog",
+  "/careers": "nav.careers",
+  "/contact": "nav.contact",
+  "/portal": "nav.portal",
 };
+
+const STUDIO_LINKS = ["/", "/about", "/services", "/projects", "/contact"] as const;
+const TOOLS_LINKS = [
+  "/marketplace",
+  "/track",
+  "/cost-calculator",
+  "/materials",
+  "/blog",
+  "/careers",
+  "/portal",
+] as const;
 
 export function SiteFooter() {
   const { t } = useTranslation();
   return (
-    <footer className="bg-navy-deep text-white/80 pt-16 pb-8 mt-24">
-      <div className="container-x grid gap-12 lg:grid-cols-4">
-        <div className="space-y-4">
-          <div className="flex items-center gap-3">
-            <img src={logo.url} alt="PrimeVision" className="h-12 w-12 rounded-sm object-cover" />
-            <div className="self-stretch w-px bg-white/25" aria-hidden />
-            <div className="flex flex-col items-start text-left leading-none">
-              <span className="text-white font-sans font-extrabold uppercase text-xl tracking-[0.22em]">PrimeVision</span>
-              <span className="mt-1 text-white/85 font-sans font-semibold uppercase text-[11px] tracking-[0.2em]">ArchiDesign and Construction</span>
-              <span className="my-1.5 h-px w-full bg-white/20" aria-hidden />
-              <span className="text-gold uppercase text-[9px] tracking-[0.3em]">Innovating Designs, Building Futures</span>
-            </div>
+    <footer className="bg-navy-deep text-white/70 mt-24">
+      <div className="container-x pt-16 lg:pt-20 pb-10 grid gap-12 lg:grid-cols-12">
+        <div className="lg:col-span-4">
+          <div className="flex items-center gap-3.5">
+            <img src={logo.url} alt="" className="h-10 w-10 object-cover grayscale" />
+            <span className="flex flex-col items-start leading-none text-left">
+              <span className="font-display text-lg font-medium tracking-tight text-white">
+                PrimeVision
+              </span>
+              <span className="mt-1.5 text-[10px] font-medium uppercase tracking-[0.16em] text-white/50">
+                ArchiDesign &amp; Construction
+              </span>
+            </span>
           </div>
-          <p className="text-sm text-white/70 max-w-xs">{t("footer.tagline")}</p>
-          <div className="flex gap-3 pt-2">
-            {[Facebook, Instagram, Linkedin, Twitter].map((Icon, i) => (
-              <a key={i} href="#" aria-label="social" className="h-9 w-9 grid place-items-center rounded-sm border border-white/20 hover:border-gold hover:text-gold transition-colors">
-                <Icon className="h-4 w-4" />
-              </a>
-            ))}
-          </div>
+          <p className="mt-6 text-sm leading-relaxed text-white/60 max-w-xs">
+            {t("footer.tagline")}
+          </p>
         </div>
 
-        <div>
-          <h4 className="text-white font-semibold mb-4 text-sm tracking-widest uppercase">{t("footer.explore")}</h4>
-          <ul className="space-y-2.5 text-sm">
-            {NAV_LINKS.map((l) => (
-              <li key={l.to}>
-                <Link to={l.to} className="hover:text-gold transition-colors">{t(NAV_KEYS[l.to] ?? l.label)}</Link>
-              </li>
-            ))}
-          </ul>
-        </div>
-
-        <div>
-          <h4 className="text-white font-semibold mb-4 text-sm tracking-widest uppercase">{t("footer.services")}</h4>
-          <ul className="space-y-2.5 text-sm">
-            {SERVICES.slice(0, 6).map((s) => (
-              <li key={s.slug}>
-                <Link to="/services" className="hover:text-gold transition-colors">{s.title}</Link>
-              </li>
-            ))}
-          </ul>
-        </div>
-
-        <div>
-          <h4 className="text-white font-semibold mb-4 text-sm tracking-widest uppercase">{t("footer.contact")}</h4>
+        <div className="lg:col-span-2">
+          <h4 className="eyebrow mb-5 !text-white/45">{t("footer.studio")}</h4>
           <ul className="space-y-3 text-sm">
-            <li className="flex gap-3"><MapPin className="h-4 w-4 text-gold flex-none mt-0.5" />{SITE.address}</li>
-            <li className="flex gap-3"><Phone className="h-4 w-4 text-gold flex-none mt-0.5" />{SITE.phone}</li>
-            <li className="flex gap-3"><Mail className="h-4 w-4 text-gold flex-none mt-0.5" />{SITE.email}</li>
-            <li className="flex gap-3"><Clock className="h-4 w-4 text-gold flex-none mt-0.5" />{SITE.hours}</li>
+            {STUDIO_LINKS.map((to) => (
+              <li key={to}>
+                <Link to={to} className="hover:text-white transition-colors">
+                  {t(NAV_KEYS[to] ?? to)}
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </div>
+
+        <div className="lg:col-span-2">
+          <h4 className="eyebrow mb-5 !text-white/45">{t("footer.tools")}</h4>
+          <ul className="space-y-3 text-sm">
+            {TOOLS_LINKS.map((to) => (
+              <li key={to}>
+                <Link to={to} className="hover:text-white transition-colors">
+                  {t(NAV_KEYS[to] ?? to)}
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </div>
+
+        <div className="lg:col-span-2">
+          <h4 className="eyebrow mb-5 !text-white/45">{t("footer.services")}</h4>
+          <ul className="space-y-3 text-sm">
+            {SERVICES.slice(0, 5).map((s) => (
+              <li key={s.slug}>
+                <Link
+                  to="/services/$slug"
+                  params={{ slug: s.slug }}
+                  className="hover:text-white transition-colors"
+                >
+                  {s.title}
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </div>
+
+        <div className="lg:col-span-2">
+          <h4 className="eyebrow mb-5 !text-white/45">{t("footer.contact")}</h4>
+          <ul className="space-y-3 text-sm">
+            <li>{SITE.address}</li>
+            <li>
+              <a
+                href={`tel:${SITE.phone.replace(/\s+/g, "")}`}
+                className="hover:text-white transition-colors"
+              >
+                {SITE.phone}
+              </a>
+            </li>
+            <li>
+              <a
+                href={`${SITE.whatsappLink}?text=${encodeURIComponent(t("wa.msg"))}`}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="hover:text-white transition-colors"
+              >
+                WhatsApp {SITE.whatsapp}
+              </a>
+            </li>
+            <li>
+              <a href={`mailto:${SITE.email}`} className="hover:text-white transition-colors">
+                {SITE.email}
+              </a>
+            </li>
+            <li className="text-white/50">{SITE.hours}</li>
           </ul>
         </div>
       </div>
 
-      <div className="container-x mt-12 pt-6 border-t border-white/10 flex flex-col md:flex-row items-center justify-between gap-3 text-xs text-white/50">
-        <p>© {new Date().getFullYear()} PrimeVision ArchiDesign & Construction Limited. {t("footer.rights")}</p>
-        <p>{t("footer.built")}</p>
+      <div className="container-x mt-12 pt-6 border-t border-white/10 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-white/40">
+        <p>
+          © {new Date().getFullYear()} PrimeVision ArchiDesign &amp; Construction Limited.{" "}
+          {t("footer.rights")}
+        </p>
+        <p>Ablekuma · Accra</p>
       </div>
     </footer>
   );
