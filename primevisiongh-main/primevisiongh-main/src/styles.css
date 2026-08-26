@@ -6,19 +6,18 @@
 
 /*
  * PrimeVision ArchiDesign & Construction — Design System
- * Materials: stone, concrete, paper, ink. One accent: oxidised copper.
- * Type: Fraunces (display) / DM Sans (text). Sharp corners, hairline rules.
- * Motion: a slow image fade only.
+ * Brand: Navy #0A2A66, Gold #D4AF37, White, Light Grey
+ * Premium, corporate, minimalist with smooth motion.
  */
 
 @theme inline {
-  --radius-sm: 0px;
-  --radius-md: 0px;
-  --radius-lg: 0px;
-  --radius-xl: 2px;
-  --radius-2xl: 2px;
-  --radius-3xl: 4px;
-  --radius-4xl: 4px;
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --radius-2xl: calc(var(--radius) + 8px);
+  --radius-3xl: calc(var(--radius) + 12px);
+  --radius-4xl: calc(var(--radius) + 16px);
   --color-background: var(--background);
   --color-foreground: var(--foreground);
   --color-card: var(--card);
@@ -52,115 +51,104 @@
   --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
   --color-sidebar-border: var(--sidebar-border);
   --color-sidebar-ring: var(--sidebar-ring);
-  /* Legacy aliases kept so every page moves to the new palette at once. */
   --color-navy: var(--navy);
   --color-navy-deep: var(--navy-deep);
   --color-gold: var(--gold);
   --color-gold-soft: var(--gold-soft);
   --color-ink: var(--ink);
-  --color-copper: var(--copper);
-  --color-copper-deep: var(--copper-deep);
-  --color-paper: var(--paper);
-  --font-display: "Fraunces", "Playfair Display", Georgia, serif;
-  --font-sans: "DM Sans", "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Playfair Display", "Cormorant Garamond", Georgia, serif;
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
 }
 
 :root {
-  --radius: 0px;
+  --radius: 0.5rem;
 
-  /* Stone / ink / oxidised copper */
-  --ink: #1a1a1a;
-  --navy: #1a1a1a;            /* legacy alias → charcoal ink */
-  --navy-deep: #111111;       /* legacy alias → near-black */
-  --copper: #8f5b44;          /* oxidised copper — used rarely */
-  --copper-deep: #74462f;
-  --gold: #8f5b44;            /* legacy alias → copper */
-  --gold-soft: #74462f;       /* legacy alias → deep copper (hover) */
+  /* Brand */
+  --navy: oklch(0.27 0.10 264);          /* #0A2A66 */
+  --navy-deep: oklch(0.20 0.09 264);     /* darker navy for headers/footers */
+  --gold: oklch(0.78 0.13 85);           /* #D4AF37 */
+  --gold-soft: oklch(0.86 0.09 88);
+  --ink: oklch(0.18 0.03 264);
 
-  --background: #f4f1ea;      /* warm off-white stone */
-  --paper: #fbf9f4;           /* slightly lighter paper for cards */
-  --foreground: #1a1a1a;
-  --card: #fbf9f4;
-  --card-foreground: #1a1a1a;
-  --popover: #fbf9f4;
-  --popover-foreground: #1a1a1a;
+  --background: oklch(1 0 0);
+  --foreground: var(--ink);
+  --card: oklch(1 0 0);
+  --card-foreground: var(--ink);
+  --popover: oklch(1 0 0);
+  --popover-foreground: var(--ink);
 
-  --primary: #1a1a1a;
-  --primary-foreground: #f4f1ea;
+  --primary: var(--navy);
+  --primary-foreground: oklch(0.99 0.005 90);
 
-  --secondary: #ebe7db;       /* deeper stone for quiet alternate bands */
-  --secondary-foreground: #1a1a1a;
+  --secondary: oklch(0.97 0.005 250);    /* light grey */
+  --secondary-foreground: var(--navy);
 
-  --muted: #ece8dd;
-  --muted-foreground: #6d675a;
+  --muted: oklch(0.96 0.005 250);
+  --muted-foreground: oklch(0.45 0.02 260);
 
-  --accent: #8f5b44;
-  --accent-foreground: #f4f1ea;
+  --accent: var(--gold);
+  --accent-foreground: var(--navy);
 
-  --destructive: #a3352c;
-  --destructive-foreground: #faf7f0;
+  --destructive: oklch(0.55 0.22 25);
+  --destructive-foreground: oklch(0.99 0 0);
 
-  --border: #dcd6c7;
-  --input: #c8c1af;
-  --ring: #1a1a1a;
+  --border: oklch(0.92 0.008 250);
+  --input: oklch(0.92 0.008 250);
+  --ring: var(--gold);
 
-  --chart-1: #8f5b44;
-  --chart-2: #b7a893;
-  --chart-3: #6d675a;
-  --chart-4: #d9c7b8;
-  --chart-5: #4a453b;
-  --sidebar: #f4f1ea;
-  --sidebar-foreground: #1a1a1a;
-  --sidebar-primary: #1a1a1a;
-  --sidebar-primary-foreground: #f4f1ea;
-  --sidebar-accent: #ebe7db;
-  --sidebar-accent-foreground: #1a1a1a;
-  --sidebar-border: #dcd6c7;
-  --sidebar-ring: #8f5b44;
+  --chart-1: oklch(0.646 0.222 41.116);
+  --chart-2: oklch(0.6 0.118 184.704);
+  --chart-3: oklch(0.398 0.07 227.392);
+  --chart-4: oklch(0.828 0.189 84.429);
+  --chart-5: oklch(0.769 0.188 70.08);
+  --sidebar: oklch(0.984 0.003 247.858);
+  --sidebar-foreground: oklch(0.129 0.042 264.695);
+  --sidebar-primary: oklch(0.208 0.042 265.755);
+  --sidebar-primary-foreground: oklch(0.984 0.003 247.858);
+  --sidebar-accent: oklch(0.968 0.007 247.896);
+  --sidebar-accent-foreground: oklch(0.208 0.042 265.755);
+  --sidebar-border: oklch(0.929 0.013 255.508);
+  --sidebar-ring: oklch(0.704 0.04 256.788);
 }
 
 .dark {
-  --background: #161616;
-  --foreground: #f4f1ea;
-  --card: #1e1e1e;
-  --card-foreground: #f4f1ea;
-  --popover: #1e1e1e;
-  --popover-foreground: #f4f1ea;
-  --primary: #f4f1ea;
-  --primary-foreground: #1a1a1a;
-  --secondary: #222220;
-  --secondary-foreground: #f4f1ea;
-  --muted: #222220;
-  --muted-foreground: #a29b8c;
-  --accent: #8f5b44;
-  --accent-foreground: #f4f1ea;
-  --destructive: #c4483d;
-  --destructive-foreground: #faf7f0;
-  --border: rgba(244, 241, 234, 0.12);
-  --input: rgba(244, 241, 234, 0.18);
-  --ring: #8f5b44;
-  --chart-1: #8f5b44;
-  --chart-2: #b7a893;
-  --chart-3: #a29b8c;
-  --chart-4: #d9c7b8;
-  --chart-5: #6d675a;
-  --sidebar: #1e1e1e;
-  --sidebar-foreground: #f4f1ea;
-  --sidebar-primary: #2a2a28;
-  --sidebar-primary-foreground: #f4f1ea;
-  --sidebar-accent: #222220;
-  --sidebar-accent-foreground: #f4f1ea;
-  --sidebar-border: rgba(244, 241, 234, 0.12);
-  --sidebar-ring: #8f5b44;
+  --background: oklch(0.16 0.04 264);
+  --foreground: oklch(0.98 0.005 90);
+  --card: oklch(0.208 0.042 265.755);
+  --card-foreground: oklch(0.984 0.003 247.858);
+  --popover: oklch(0.208 0.042 265.755);
+  --popover-foreground: oklch(0.984 0.003 247.858);
+  --primary: var(--gold);
+  --primary-foreground: var(--navy-deep);
+  --secondary: oklch(0.279 0.041 260.031);
+  --secondary-foreground: oklch(0.984 0.003 247.858);
+  --muted: oklch(0.279 0.041 260.031);
+  --muted-foreground: oklch(0.704 0.04 256.788);
+  --accent: var(--gold);
+  --accent-foreground: var(--navy-deep);
+  --destructive: oklch(0.704 0.191 22.216);
+  --destructive-foreground: oklch(0.984 0.003 247.858);
+  --border: oklch(1 0 0 / 10%);
+  --input: oklch(1 0 0 / 15%);
+  --ring: var(--gold);
+  --chart-1: oklch(0.488 0.243 264.376);
+  --chart-2: oklch(0.696 0.17 162.48);
+  --chart-3: oklch(0.769 0.188 70.08);
+  --chart-4: oklch(0.627 0.265 303.9);
+  --chart-5: oklch(0.645 0.246 16.439);
+  --sidebar: oklch(0.208 0.042 265.755);
+  --sidebar-foreground: oklch(0.984 0.003 247.858);
+  --sidebar-primary: oklch(0.488 0.243 264.376);
+  --sidebar-primary-foreground: oklch(0.984 0.003 247.858);
+  --sidebar-accent: oklch(0.279 0.041 260.031);
+  --sidebar-accent-foreground: oklch(0.984 0.003 247.858);
+  --sidebar-border: oklch(1 0 0 / 10%);
+  --sidebar-ring: oklch(0.551 0.027 264.364);
 }
 
 @layer base {
   * {
     border-color: var(--color-border);
-  }
-
-  html {
-    scroll-behavior: smooth;
   }
 
   body {
@@ -171,61 +159,37 @@
     text-rendering: optimizeLegibility;
   }
 
-  ::selection {
-    background: var(--copper);
-    color: var(--background);
-  }
-
   h1, h2, h3, .font-display {
     font-family: var(--font-display);
-    font-weight: 500;
-    letter-spacing: -0.015em;
+    letter-spacing: -0.01em;
   }
 }
 
 @utility container-x {
   width: 100%;
   margin-inline: auto;
-  padding-inline: clamp(1.25rem, 5vw, 3rem);
+  padding-inline: 1.25rem;
   max-width: 80rem;
 }
 
-/* Legacy utility — now a thin copper hairline. */
 @utility gold-rule {
   display: inline-block;
-  width: 2rem;
-  height: 1px;
-  background: var(--copper);
+  width: 2.5rem;
+  height: 2px;
+  background: var(--gold);
 }
 
-/* Photo legibility under light text: ink, not navy. */
 @utility hero-overlay {
-  background: linear-gradient(
-    to top,
-    rgba(12, 12, 12, 0.82) 0%,
-    rgba(12, 12, 12, 0.42) 42%,
-    rgba(12, 12, 12, 0.12) 100%
-  );
+  background: linear-gradient(180deg, rgba(10,42,102,0.55) 0%, rgba(10,42,102,0.85) 100%);
 }
 
-/* The only motion on the site: a slow image fade. */
-@keyframes img-fade {
-  from { opacity: 0; }
-  to { opacity: 1; }
-}
-
-@utility img-fade {
-  animation: img-fade 1.4s cubic-bezier(0.22, 1, 0.36, 1) both;
-}
-
-/* Kept for compatibility with pages not yet revisited. */
 @keyframes fade-up {
-  from { opacity: 0; transform: translateY(14px); }
+  from { opacity: 0; transform: translateY(16px); }
   to { opacity: 1; transform: translateY(0); }
 }
 
 @utility animate-fade-up {
-  animation: fade-up 0.9s cubic-bezier(0.22, 1, 0.36, 1) both;
+  animation: fade-up 0.8s cubic-bezier(0.22, 1, 0.36, 1) both;
 }
 
 @keyframes shimmer {

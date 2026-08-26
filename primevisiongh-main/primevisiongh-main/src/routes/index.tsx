@@ -1,37 +1,19 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { Link } from "@tanstack/react-router";
-import heroAsset from "@/assets/portfolio/IMG_0233.jpeg.asset.json";
-import heroFallback from "@/assets/hero-construction.jpg";
-import { SITE, STATS, SERVICES, FEATURED_PROJECTS, PARTNERS } from "@/lib/site";
+import { useTranslation } from "react-i18next";
+import { ArrowRight, CheckCircle2, Star, Quote, Building2, DraftingCompass, Calculator, ClipboardList, Hammer, Wrench, Sofa, Coins, ShieldCheck } from "lucide-react";
+import heroImg from "@/assets/hero-construction.jpg";
+import { SITE, STATS, SERVICES, FEATURED_PROJECTS, TESTIMONIALS, PARTNERS } from "@/lib/site";
 
-function onHeroError(e: React.SyntheticEvent<HTMLImageElement>) {
-  const img = e.currentTarget;
-  if (img.src !== heroFallback) {
-    img.src = heroFallback;
-    img.onerror = null;
-  }
-}
-
-const FEATURED_SERVICE_SLUGS = [
-  "building-construction",
-  "architectural-design",
-  "quantity-surveying",
-] as const;
+const iconMap = { Building2, DraftingCompass, Calculator, ClipboardList, Hammer, Wrench, Sofa, Coins, ShieldCheck } as const;
 
 export const Route = createFileRoute("/")({
   head: () => ({
     meta: [
-      { title: "PrimeVision — Architecture and Construction in Accra" },
-      {
-        name: "description",
-        content:
-          "An architecture and construction studio in Ablekuma, Accra. Design, permits, building and cost control under one roof.",
-      },
-      { property: "og:title", content: "PrimeVision — Architecture and Construction in Accra" },
-      {
-        property: "og:description",
-        content: "Design, permits, building and cost control under one roof.",
-      },
+      { title: `PrimeVision ArchiDesign & Construction — Building Excellence in Ghana` },
+      { name: "description", content: "Premium construction, architectural design, quantity surveying and project management in Accra, Ghana." },
+      { property: "og:title", content: "PrimeVision ArchiDesign & Construction" },
+      { property: "og:description", content: "Building Excellence. Designing the Future." },
       { property: "og:image", content: "/og-home.jpg" },
     ],
     links: [{ rel: "canonical", href: "/" }],
@@ -40,236 +22,218 @@ export const Route = createFileRoute("/")({
 });
 
 function Index() {
-  const featuredServices = FEATURED_SERVICE_SLUGS.map((slug) =>
-    SERVICES.find((s) => s.slug === slug)!,
-  );
-  const heroProject = FEATURED_PROJECTS[0];
-  const leadWork = FEATURED_PROJECTS[1];
-  const workProjects = [FEATURED_PROJECTS[4], FEATURED_PROJECTS[6]];
-
+  const { t } = useTranslation();
   return (
     <>
       {/* HERO */}
-      <section className="relative min-h-[92svh] flex items-end overflow-hidden bg-navy-deep">
+      <section className="relative min-h-[100svh] flex items-end overflow-hidden">
         <img
-          src={heroAsset.url}
-          alt={`${heroProject.name}, ${heroProject.location}`}
-          onError={onHeroError}
-          className="img-fade absolute inset-0 h-full w-full object-cover"
+          src={heroImg}
+          alt="Modern building under construction in Accra"
+          className="absolute inset-0 h-full w-full object-cover"
           width={1920}
           height={1280}
-          fetchPriority="high"
         />
         <div className="absolute inset-0 hero-overlay" />
-        <div className="relative container-x pt-36 pb-14 lg:pb-20 text-white">
-          <h1 className="max-w-4xl font-display text-[2.6rem] leading-[1.04] sm:text-6xl lg:text-7xl font-medium">
-            Architecture and construction in Accra.
-          </h1>
-          <p className="mt-7 flex items-center gap-4 text-sm text-white/80">
-            <span className="inline-block h-px w-12 bg-white/50" aria-hidden />
-            Ablekuma · Accra
-          </p>
-          <div className="mt-10">
-            <Link
-              to="/quote"
-              className="inline-flex min-h-[3.25rem] items-center bg-background px-7 text-sm font-medium text-foreground transition-colors hover:bg-white"
-            >
-              Request a quote
+        <div className="relative container-x pb-20 lg:pb-28 pt-32 text-white">
+          <div className="max-w-3xl animate-fade-up">
+            <span className="inline-flex items-center gap-2 text-gold text-xs tracking-[0.25em] uppercase mb-5">
+              <span className="gold-rule" /> {t("hero.eyebrow")}
+            </span>
+            <h1 className="font-display text-4xl sm:text-5xl lg:text-7xl font-semibold leading-[1.05]">
+              {t("hero.titleA")}<br />
+              <span className="text-gold">{t("hero.titleB")}</span>
+            </h1>
+            <p className="mt-6 text-base sm:text-lg text-white/85 max-w-2xl">{t("hero.subtitle")}</p>
+            <div className="mt-9 flex flex-wrap gap-3">
+              <Link to="/quote" className="inline-flex items-center gap-2 rounded-sm bg-gold px-6 py-3.5 text-sm font-semibold text-navy hover:bg-gold-soft transition-colors">
+                {t("hero.getFreeQuote")} <ArrowRight className="h-4 w-4" />
+              </Link>
+              <Link to="/projects" className="inline-flex items-center gap-2 rounded-sm border border-white/40 px-6 py-3.5 text-sm font-semibold text-white hover:bg-white/10 transition-colors">
+                {t("hero.viewProjects")}
+              </Link>
+            </div>
+          </div>
+
+          {/* Stats strip */}
+          <div className="mt-16 grid grid-cols-2 lg:grid-cols-4 gap-px bg-white/10 border border-white/10 backdrop-blur-sm">
+            {STATS.map((s) => (
+              <div key={s.label} className="bg-navy-deep/60 p-5 lg:p-7">
+                <div className="font-display text-2xl lg:text-4xl text-gold">{s.value}</div>
+                <div className="text-xs lg:text-sm text-white/70 mt-1">{s.label}</div>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* WHY CHOOSE US */}
+      <section className="py-20 lg:py-28">
+        <div className="container-x grid lg:grid-cols-2 gap-12 lg:gap-20 items-center">
+          <div>
+            <span className="inline-flex items-center gap-2 text-navy text-xs tracking-[0.25em] uppercase font-semibold mb-4">
+              <span className="gold-rule" /> {t("home.whyEyebrow")}
+            </span>
+            <h2 className="font-display text-3xl lg:text-5xl text-navy font-semibold leading-tight">{t("home.whyTitle")}</h2>
+            <p className="mt-5 text-muted-foreground">{t("home.whyBody")}</p>
+            <ul className="mt-8 space-y-3.5">
+              {[t("home.why1"), t("home.why2"), t("home.why3"), t("home.why4")].map((line) => (
+                <li key={line} className="flex gap-3 text-sm">
+                  <CheckCircle2 className="h-5 w-5 text-gold flex-none" />
+                  <span>{line}</span>
+                </li>
+              ))}
+            </ul>
+          </div>
+          <div className="relative">
+            <div className="aspect-[4/5] overflow-hidden rounded-sm bg-secondary">
+              <img
+                src={FEATURED_PROJECTS[1].image}
+                alt="Recent commercial project"
+                className="h-full w-full object-cover"
+                loading="lazy"
+                width={1280}
+                height={960}
+              />
+            </div>
+            <div className="absolute -bottom-6 -left-6 bg-navy text-white p-6 max-w-[220px] hidden md:block">
+              <div className="text-gold font-display text-4xl">12+</div>
+              <div className="text-xs uppercase tracking-widest text-white/70 mt-1">years building Accra</div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* SERVICES */}
+      <section className="py-20 lg:py-28 bg-secondary">
+        <div className="container-x">
+          <div className="flex flex-col md:flex-row md:items-end md:justify-between gap-6 mb-12">
+            <div className="max-w-2xl">
+              <span className="inline-flex items-center gap-2 text-navy text-xs tracking-[0.25em] uppercase font-semibold mb-4">
+                <span className="gold-rule" /> {t("home.servicesEyebrow")}
+              </span>
+              <h2 className="font-display text-3xl lg:text-5xl text-navy font-semibold">{t("home.servicesTitle")}</h2>
+            </div>
+            <Link to="/services" className="text-sm font-semibold text-navy hover:text-gold inline-flex items-center gap-2">
+              {t("common.viewAll")} <ArrowRight className="h-4 w-4" />
             </Link>
           </div>
-        </div>
-      </section>
 
-      {/* FIGURES — small, editorial */}
-      <section className="border-b border-border">
-        <div className="container-x grid grid-cols-2 lg:grid-cols-4 gap-x-8 gap-y-10 py-12 lg:py-16">
-          {STATS.map((s) => (
-            <figure key={s.label} className="border-t border-ink/20 pt-4">
-              <div className="font-display text-2xl lg:text-3xl text-ink">{s.value}</div>
-              <figcaption className="mt-1.5 text-xs text-muted-foreground">{s.label}</figcaption>
-            </figure>
-          ))}
-        </div>
-      </section>
-
-      {/* STUDIO STATEMENT */}
-      <section className="py-20 lg:py-32">
-        <div className="container-x grid gap-8 lg:grid-cols-12">
-          <p className="text-[13px] text-copper lg:col-span-3">The studio</p>
-          <div className="lg:col-span-9 max-w-2xl">
-            <p className="font-display text-2xl sm:text-3xl lg:text-[2.6rem] leading-[1.25] text-ink">
-              PrimeVision is an architecture and construction studio in Ablekuma, Accra. We design
-              for the climate, guide projects through permits, and build with a firm hand on cost.
-            </p>
-            <p className="mt-8 max-w-xl text-base leading-relaxed text-muted-foreground">
-              One team handles the drawings, the site and the accounts. You deal with the same
-              people from first sketch to handover.
-            </p>
-          </div>
-        </div>
-      </section>
-
-      {/* SERVICES — three, text and photograph */}
-      <section className="border-t border-border">
-        <div className="container-x">
-          {featuredServices.map((s, i) => (
-            <article
-              key={s.slug}
-              className="grid items-center gap-8 border-b border-border py-14 last:border-b-0 lg:grid-cols-12 lg:gap-12 lg:py-20"
-            >
-              <div className={`lg:col-span-6 ${i % 2 === 1 ? "lg:order-2" : ""}`}>
+          <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+            {SERVICES.slice(0, 6).map((s) => {
+              const Icon = iconMap[s.icon as keyof typeof iconMap];
+              return (
                 <Link
+                  key={s.slug}
                   to="/services/$slug"
                   params={{ slug: s.slug }}
-                  className="block overflow-hidden bg-secondary"
-                  tabIndex={-1}
-                  aria-hidden="true"
+                  className="group bg-card p-7 border border-border hover:border-gold transition-all hover:-translate-y-1 hover:shadow-xl block"
                 >
-                  <img
-                    src={s.photo}
-                    alt=""
-                    loading="lazy"
-                    width={1280}
-                    height={960}
-                    className="aspect-[4/3] w-full object-cover"
-                  />
-                </Link>
-              </div>
-              <div
-                className={`lg:col-span-5 ${i % 2 === 1 ? "lg:order-1 lg:col-start-1" : "lg:col-start-8"}`}
-              >
-                <p className="font-display text-sm text-copper">{String(i + 1).padStart(2, "0")}</p>
-                <h2 className="mt-3 font-display text-3xl lg:text-4xl text-ink">{s.title}</h2>
-                <p className="mt-4 max-w-md text-base leading-relaxed text-muted-foreground">
-                  {s.blurb}
-                </p>
-                <Link
-                  to="/services/$slug"
-                  params={{ slug: s.slug }}
-                  className="mt-7 inline-flex min-h-[2.75rem] items-center text-sm text-ink underline decoration-copper decoration-1 underline-offset-[6px] hover:text-copper transition-colors"
-                >
-                  Learn more
-                </Link>
-              </div>
-            </article>
-          ))}
-        </div>
-        <div className="container-x pt-4 lg:pt-6">
-          <Link
-            to="/services"
-            className="inline-flex min-h-[2.75rem] items-center text-sm text-ink underline decoration-copper decoration-1 underline-offset-[6px] hover:text-copper transition-colors"
-          >
-            All services
-          </Link>
-        </div>
-      </section>
-
-      {/* SELECTED WORK — large images, name and location only */}
-      <section className="py-20 lg:py-32">
-        <div className="container-x">
-          <div className="grid items-end gap-6 lg:grid-cols-12">
-            <p className="text-[13px] text-copper lg:col-span-3">Selected work</p>
-            <div className="lg:col-span-9 lg:text-right">
-              <Link
-                to="/projects"
-                className="inline-flex min-h-[2.75rem] items-center text-sm text-ink underline decoration-copper decoration-1 underline-offset-[6px] hover:text-copper transition-colors"
-              >
-                All projects
-              </Link>
-            </div>
-          </div>
-
-          <div className="mt-10 space-y-14 lg:space-y-20">
-            <article>
-              <Link
-                to="/projects"
-                className="block overflow-hidden bg-secondary"
-                tabIndex={-1}
-                aria-hidden="true"
-              >
-                <img
-                  src={leadWork.image}
-                  alt={`${leadWork.name}, ${leadWork.location}`}
-                  loading="lazy"
-                  width={1600}
-                  height={900}
-                  className="aspect-[16/10] sm:aspect-[21/10] w-full object-cover"
-                />
-              </Link>
-              <div className="mt-5 flex flex-wrap items-baseline justify-between gap-x-8 gap-y-1">
-                <h3 className="font-display text-2xl lg:text-3xl text-ink">{leadWork.name}</h3>
-                <p className="text-sm text-muted-foreground">{leadWork.location}</p>
-              </div>
-            </article>
-
-            <div className="grid gap-x-8 gap-y-14 md:grid-cols-2">
-              {workProjects.map((p) => (
-                <article key={p.id}>
-                  <Link
-                    to="/projects"
-                    className="block overflow-hidden bg-secondary"
-                    tabIndex={-1}
-                    aria-hidden="true"
-                  >
-                    <img
-                      src={p.image}
-                      alt={`${p.name}, ${p.location}`}
-                      loading="lazy"
-                      width={1280}
-                      height={960}
-                      className="aspect-[4/3] w-full object-cover"
-                    />
-                  </Link>
-                  <div className="mt-5 flex flex-wrap items-baseline justify-between gap-x-8 gap-y-1">
-                    <h3 className="font-display text-2xl text-ink">{p.name}</h3>
-                    <p className="text-sm text-muted-foreground">{p.location}</p>
+                  <Icon className="h-9 w-9 text-gold mb-5" />
+                  <h3 className="font-display text-xl text-navy mb-2">{s.title}</h3>
+                  <p className="text-sm text-muted-foreground">{s.blurb}</p>
+                  <div className="mt-5 text-xs text-gold inline-flex items-center gap-2 font-semibold tracking-wider uppercase">
+                    Learn more <ArrowRight className="h-3.5 w-3.5" />
                   </div>
-                </article>
-              ))}
-            </div>
+                </Link>
+              );
+            })}
           </div>
         </div>
       </section>
 
-      {/* CLIENTS & SECTORS — replaces testimonials */}
-      <section className="border-t border-border py-16 lg:py-24">
-        <div className="container-x grid gap-8 lg:grid-cols-12">
-          <p className="text-[13px] text-copper lg:col-span-3">Clients &amp; sectors</p>
-          <div className="lg:col-span-9">
-            <p className="max-w-2xl font-display text-2xl lg:text-3xl leading-snug text-ink">
-              Private homes, apartment blocks, offices and industrial works across Greater Accra and
-              beyond.
-            </p>
-            <p className="mt-8 text-sm text-muted-foreground">{PARTNERS.join("  ·  ")}</p>
+      {/* FEATURED PROJECTS */}
+      <section className="py-20 lg:py-28">
+        <div className="container-x">
+          <div className="flex flex-col md:flex-row md:items-end md:justify-between gap-6 mb-12">
+            <div className="max-w-2xl">
+              <span className="inline-flex items-center gap-2 text-navy text-xs tracking-[0.25em] uppercase font-semibold mb-4">
+                <span className="gold-rule" /> {t("home.projectsEyebrow")}
+              </span>
+              <h2 className="font-display text-3xl lg:text-5xl text-navy font-semibold">{t("home.projectsTitle")}</h2>
+            </div>
+            <Link to="/projects" className="text-sm font-semibold text-navy hover:text-gold inline-flex items-center gap-2">
+              {t("common.viewAll")} <ArrowRight className="h-4 w-4" />
+            </Link>
+          </div>
+
+          <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+            {FEATURED_PROJECTS.slice(0, 3).map((p) => (
+              <article key={p.id} className="group cursor-pointer">
+                <div className="aspect-[4/5] overflow-hidden bg-secondary">
+                  <img src={p.image} alt={p.name} loading="lazy" width={1280} height={960} className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-105" />
+                </div>
+                <div className="mt-5">
+                  <div className="text-xs uppercase tracking-widest text-gold">{p.category}</div>
+                  <h3 className="font-display text-xl text-navy mt-1.5">{p.name}</h3>
+                  <div className="text-sm text-muted-foreground mt-1">{p.location}</div>
+                </div>
+              </article>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* TESTIMONIALS */}
+      <section className="py-20 lg:py-28 bg-navy text-white">
+        <div className="container-x">
+          <div className="max-w-2xl mb-14">
+            <span className="inline-flex items-center gap-2 text-gold text-xs tracking-[0.25em] uppercase font-semibold mb-4">
+              <span className="gold-rule" /> {t("home.testimonialsEyebrow")}
+            </span>
+            <h2 className="font-display text-3xl lg:text-5xl font-semibold">{t("home.testimonialsTitle")}</h2>
+          </div>
+          <div className="grid gap-6 md:grid-cols-3">
+            {TESTIMONIALS.map((t) => (
+              <figure key={t.name} className="bg-white/5 backdrop-blur-sm border border-white/10 p-7">
+                <Quote className="h-8 w-8 text-gold mb-4" />
+                <div className="flex gap-0.5 mb-3">
+                  {Array.from({ length: t.rating }).map((_, i) => (
+                    <Star key={i} className="h-4 w-4 fill-gold text-gold" />
+                  ))}
+                </div>
+                <blockquote className="text-white/85 leading-relaxed">"{t.text}"</blockquote>
+                <figcaption className="mt-5 pt-5 border-t border-white/10">
+                  <div className="text-white font-semibold">{t.name}</div>
+                  <div className="text-xs text-white/60 mt-0.5">{t.role}</div>
+                </figcaption>
+              </figure>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* PARTNERS */}
+      <section className="py-14 border-y border-border">
+        <div className="container-x">
+          <p className="text-center text-xs uppercase tracking-[0.25em] text-muted-foreground mb-8">{t("home.partners")}</p>
+          <div className="flex flex-wrap items-center justify-center gap-x-12 gap-y-4">
+            {PARTNERS.map((p) => (
+              <span key={p} className="text-sm font-semibold text-navy/60 hover:text-navy transition-colors">{p}</span>
+            ))}
           </div>
         </div>
       </section>
 
       {/* CTA */}
-      <section className="bg-navy text-background">
-        <div className="container-x grid items-end gap-10 py-20 lg:grid-cols-12 lg:py-28">
-          <div className="lg:col-span-8">
-            <h2 className="font-display text-3xl lg:text-5xl font-medium">Have a site in mind?</h2>
-            <p className="mt-5 max-w-md text-base leading-relaxed text-background/70">
-              Tell us where it is and what you plan to build. We reply within one working day.
-            </p>
-          </div>
-          <div className="lg:col-span-4 lg:text-right">
-            <Link
-              to="/quote"
-              className="inline-flex min-h-[3.25rem] items-center bg-background px-7 text-sm font-medium text-foreground transition-colors hover:bg-white"
-            >
-              Request a quote
-            </Link>
-            <p className="mt-5 text-sm text-background/60">
-              or call{" "}
-              <a
-                href={`tel:${SITE.phone.replace(/\s+/g, "")}`}
-                className="underline decoration-background/30 underline-offset-4 hover:text-background"
-              >
-                {SITE.phone}
-              </a>
-            </p>
+      <section className="py-20 lg:py-28">
+        <div className="container-x">
+          <div className="bg-navy text-white p-10 lg:p-16 relative overflow-hidden">
+            <div className="absolute top-0 right-0 h-full w-1/2 bg-gradient-to-l from-gold/10 to-transparent" />
+            <div className="relative grid lg:grid-cols-2 gap-8 items-center">
+              <div>
+                <h2 className="font-display text-3xl lg:text-5xl font-semibold leading-tight">{t("home.ctaTitle")}</h2>
+                <p className="mt-4 text-white/75 max-w-lg">{t("home.ctaBody")}</p>
+              </div>
+              <div className="flex flex-wrap gap-3 lg:justify-end">
+                <Link to="/quote" className="inline-flex items-center gap-2 rounded-sm bg-gold px-6 py-3.5 text-sm font-semibold text-navy hover:bg-gold-soft transition-colors">
+                  {t("home.ctaRequest")} <ArrowRight className="h-4 w-4" />
+                </Link>
+                <a href={`tel:${SITE.phone.replace(/\s+/g, "")}`} className="inline-flex items-center gap-2 rounded-sm border border-white/30 px-6 py-3.5 text-sm font-semibold text-white hover:bg-white/10">
+                  {t("common.callUs")} {SITE.phone}
+                </a>
+              </div>
+            </div>
           </div>
         </div>
       </section>
